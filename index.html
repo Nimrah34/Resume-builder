@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>ResumeCraft - AI Resume Builder</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#1173d4",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            display: ["Inter"],
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        },
+      },
+    };
+  </script>
+  <style>
+    .animated-text {
+      animation: color-change 3s infinite;
+    }
+    @keyframes color-change {
+      0% {
+        color: #1173d4;
+      }
+      50% {
+        color: #ffffff;
+      }
+      100% {
+        color: #1173d4;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 antialiased">
+  <div class="relative min-h-screen w-full flex flex-col">
+    <!-- Background -->
+    <div class="absolute inset-0 -z-10 h-full w-full bg-background-light dark:bg-background-dark 
+        bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] 
+        bg-[size:24px_24px]"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-slate-200/50 dark:border-slate-800/50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm px-4 md:px-10 py-3">
+      <div class="flex items-center gap-3">
+        <svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor"></path>
+        </svg>
+        <h2 class="text-slate-900 dark:text-white text-lg font-bold">ResumeCraft</h2>
+      </div>
+      <nav class="hidden md:flex items-center gap-6">
+        <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="form.html">Create your resume</a>
+        <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="template.html">Templates</a>
+        <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="preview.html">Download</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="flex items-center justify-center rounded-lg h-10 px-4 text-sm font-bold bg-primary/20 dark:bg-primary/20 text-primary hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+          Toggle Theme
+        </button>
+        <button class="flex items-center justify-center rounded-lg h-10 px-4 text-sm font-bold bg-primary/20 dark:bg-primary/20 text-primary hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+          Log In
+        </button>
+        <a class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors" href="form.html">
+          Build Your Resume
+        </a>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1">
+      <section class="py-20 md:py-32 px-4">
+        <div class="container mx-auto text-center max-w-4xl">
+          <h1 class="text-4xl md:text-6xl font-black tracking-tighter text-slate-900 dark:text-white mb-4">
+            Craft a Resume That Lands You
+            <span class="animated-text">Interviews</span>
+          </h1>
+          <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8">
+            Our AI-powered resume builder helps you create a professional, ATS-friendly resume in minutes. Stand out from the competition and land your dream job.
+          </p>
+          <a class="inline-flex items-center justify-center rounded-lg h-12 px-6 bg-primary text-white text-base font-bold shadow-lg hover:bg-primary/90 transition-all transform hover:scale-105" href="form.html">
+            Build Your Resume for Free
+          </a>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="py-16 md:py-24 bg-background-light dark:bg-background-dark/50 border-t border-b border-slate-200/50 dark:border-slate-800/50">
+        <div class="container mx-auto px-4">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">Key Features</h2>
+            <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">ResumeCraft offers a range of features to help you create a resume that gets results.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="features">
+            <!-- Cards (same as your UI, untouched) -->
+            <div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow">
+              <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary mb-4">
+                <span class="text-2xl">🤖</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">AI-Powered Content</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Our AI technology helps you write a compelling resume that highlights your skills and experience.</p>
+            </div>
+
+            <div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow">
+              <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary mb-4">
+                <span class="text-2xl">🎨</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Customizable Templates</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Choose from a variety of professionally designed templates to match your style and industry.</p>
+            </div>
+
+            <div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-shadow">
+              <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary mb-4">
+                <span class="text-2xl">📑</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">ATS-Friendly Resumes</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Ensure your resume passes applicant tracking systems (ATS) and reaches hiring managers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-background-light dark:bg-background-dark/50">
+      <div class="container mx-auto px-4 py-6 text-center text-slate-500 dark:text-slate-400">
+        <p class="text-sm">© 2024 ResumeCraft. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // GSAP Animations
+    gsap.from("h1", { y: 50, opacity: 0, duration: 1, ease: "power2.out" });
+    gsap.from("p", { y: 30, opacity: 0, duration: 1, delay: 0.5, ease: "power2.out" });
+    gsap.from("#features > div", { scale: 0.8, opacity: 0, duration: 0.6, stagger: 0.2, ease: "back.out(1.7)" });
+
+    // Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    });
+
+    // Persist Theme
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+</body>
+</html>

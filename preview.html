@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+
+  <!-- Header -->
+  <header class="w-full max-w-5xl flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">Resume Preview</h1>
+    <div class="flex gap-3">
+      <button id="download-btn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        Download PDF
+      </button>
+      <select id="template-select" class="px-3 py-2 border rounded-lg">
+        <option value="modern">Modern</option>
+        <option value="classic">Classic</option>
+        <option value="minimal">Minimalist</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Resume Preview -->
+  <section class="w-full max-w-5xl">
+    <div id="resume-preview" class="bg-white rounded-xl shadow-lg p-8">
+      <!-- Default template (Modern) -->
+      <h1 class="text-3xl font-bold text-gray-900" id="name">John Doe</h1>
+      <p class="text-lg text-gray-600" id="title">Software Engineer</p>
+
+      <div class="mt-6">
+        <h2 class="font-semibold text-xl">Education</h2>
+        <p id="education">B.Sc. Computer Science - XYZ University</p>
+      </div>
+
+      <div class="mt-6">
+        <h2 class="font-semibold text-xl">Experience</h2>
+        <ul class="list-disc ml-6" id="experience">
+          <li>Frontend Developer - ABC Corp</li>
+          <li>Intern - DEF Tech</li>
+        </ul>
+      </div>
+
+      <div class="mt-6">
+        <h2 class="font-semibold text-xl">Skills</h2>
+        <p id="skills">JavaScript, TailwindCSS, React, Node.js</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 🔹 Template Styles
+    const templates = {
+      modern: "bg-white text-gray-900",
+      classic: "bg-gray-50 border-l-4 border-blue-600 text-gray-800",
+      minimal: "bg-white text-black font-light"
+    };
+
+    // 🔹 Change Template on Select
+    document.getElementById("template-select").addEventListener("change", function() {
+      const template = this.value;
+      const preview = document.getElementById("resume-preview");
+
+      preview.className = "rounded-xl shadow-lg p-8"; // reset classes
+      preview.classList.add(...templates[template].split(" "));
+    });
+
+    // 🔹 Download Resume as PDF
+    document.getElementById("download-btn").addEventListener("click", () => {
+      const { jsPDF } = window.jspdf;
+
+      html2canvas(document.querySelector("#resume-preview")).then(canvas => {
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "mm", "a4");
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+        pdf.save("resume.pdf");
+      });
+    });
+  </script>
+
+</body>
+</html>
